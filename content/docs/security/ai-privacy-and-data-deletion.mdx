@@ -1,0 +1,63 @@
+---
+title: AI Privacy, Data Masking & Account Deletion
+description: How Thrico protects member personal data across AI features, observability, and self-service account erasure.
+---
+
+# AI Privacy, Data Masking & Account Deletion
+
+## Overview
+
+Thrico's AI features—including community chatbots, moderation assistance, drafting tools, and smart segmentation—are built with **privacy-by-default** guardrails. Personal member data is masked before leaving Thrico's private cloud, never used to train external AI models, and permanently erased when a member requests account deletion.
+
+---
+
+## Zero Model Training on Customer Data
+
+All external AI integrations operate exclusively on **commercial API tiers** with zero-training commitments:
+
+| AI Provider / Runtime | Used For | Trained on Customer Data? |
+| :--- | :--- | :--- |
+| **OpenAI Commercial API** | Chatbots, drafts, moderation, CRM segmentation | **No** — commercial API inputs/outputs are excluded from model training by default |
+| **Anthropic Commercial API** | Chatbots and fallback AI workflows | **No** — commercial API inputs/outputs are excluded from model training by default |
+| **Google Gemini Paid API** | Optional tenant-configured AI adapter | **No** — paid API prompts are excluded from model training |
+| **Self-Hosted Models (In-VPC)** | Private in-cloud AI tasks | **No external egress** — processed entirely inside Thrico's private network |
+
+Tenant-supplied AI API keys are encrypted at rest using AES-256 encryption.
+
+---
+
+## Automatic PII & Secret Masking
+
+Before prompts, metadata, or system telemetry leave Thrico's cloud, automated redaction layers mask sensitive patterns:
+
+- **Personal Identifiers:** Email addresses, phone numbers, credit card numbers (Luhn-validated), Aadhaar numbers, PAN numbers, IBANs, and SSNs.
+- **Credentials & Secrets:** Login tokens (JWTs), Bearer tokens, API keys, OTPs, cookies, and passwords.
+
+This masking is enforced across:
+1. **Chatbot Guardrails** — masks sensitive fields before prompts are stored or sent to models.
+2. **AI Gateway Outbound Filter** — scrubs PII from outbound OpenAI and Anthropic requests and internal gateway logs.
+3. **LLM Telemetry & Application Logs** — recursively redacts PII and secrets before telemetry spans or CloudWatch logs are emitted.
+
+---
+
+## Account Deletion & Right to Erasure (DSR)
+
+Members can request permanent account deletion at any time in compliance with **GDPR (Article 17)**, the **India DPDP Act**, and **UAE PDPL**.
+
+When permanent erasure executes, Thrico automatically purges or anonymizes member personal data across every storage layer:
+
+| Storage Layer | Action on Permanent Erasure |
+| :--- | :--- |
+| **Core Database (PostgreSQL)** | Permanently deletes profile details, connected social accounts, integrations, gamification records, and AI chatbot history; scrubs name, email, location, and embeddings to an anonymized placeholder (`deleted_<id>@anonymized.thrico`); preserves discussion thread integrity by replacing comment text with a neutral removal notice. |
+| **Active Sessions & Cache (Redis & DynamoDB)** | Immediately invalidates and deletes all active login sessions, OTPs, and cached profile entries. |
+| **Cloud Storage (Amazon S3)** | Deletes personal uploaded avatars and cover images (shared default assets remain unaffected). |
+| **Search, Graph & Analytics** | Emits a deletion sync event so downstream search indexes and graph nodes are purged; analytics retain only aggregated, non-personal metrics. |
+| **Compliance Audit Trail** | Records completion using a one-way cryptographic `SHA-256` hash with **zero personal data retained**. |
+
+---
+
+## Related Articles
+
+- [Cloud Infrastructure & Data Protection](/docs/security/infrastructure-and-data-protection)
+- [Audit Logs](/docs/security/audit-logs)
+- [Authentication](/docs/security/authentication)

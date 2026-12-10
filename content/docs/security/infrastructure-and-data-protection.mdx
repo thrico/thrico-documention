@@ -1,0 +1,53 @@
+---
+title: Cloud Infrastructure & Data Protection
+description: Overview of Thrico's private database architecture, encryption, disaster recovery, file privacy, and 24/7 security monitoring.
+---
+
+# Cloud Infrastructure & Data Protection
+
+## Overview
+
+Thrico runs on Amazon Web Services (AWS) with defense-in-depth controls designed to protect community and member data at every layer—from network isolation and encryption to tested disaster recovery and continuous vulnerability management.
+
+---
+
+## Database Isolation & Encryption
+
+- **Private Network Only:** Thrico's primary PostgreSQL database runs exclusively inside **isolated private subnets** with no public IP address and no route to the public internet. Only Thrico's own internal application servers can connect to it.
+- **Encryption in Transit:** Database connections enforce **TLS 1.2 / TLS 1.3** (`rds.force_ssl = 1`)—unencrypted connections are automatically rejected.
+- **Encryption at Rest:** All database volumes, snapshots, and automated backups are encrypted at rest using **AWS KMS**.
+- **Internal Service Firewalls:** Database and cache security groups restrict traffic strictly to Thrico's private VPC network.
+
+---
+
+## Continuous Backups & Proven Disaster Recovery
+
+- **14-Day Continuous Backups (PITR):** Automated daily snapshots plus continuous transaction-log archiving allow point-in-time recovery to any second within the last 14 days.
+- **Live Tested Recovery:** Thrico performs scheduled live Point-In-Time Recovery drills into an isolated recovery database without affecting live users:
+  - **Target Recovery Time (RTO):** Under 4 hours *(verified in **17 minutes** during live testing)*.
+  - **Target Recovery Point (RPO):** ~5 minutes *(verified with **0 lost records** across all 572 tables)*.
+
+---
+
+## Private File Storage & Expiring Links
+
+- **Account-Wide Private Storage:** Direct public access is blocked across 100% of Thrico's AWS S3 storage buckets.
+- **Expiring Secure Links:** Sensitive files such as customer invoices are delivered exclusively through short-lived, cryptographically signed links that expire automatically.
+- **Full Access Logging & Sensitive Data Scanning:** Object-level storage access is logged via CloudTrail, and automated AWS Macie scanning monitors storage for unexpected sensitive data.
+
+---
+
+## Access Control, Monitoring & Software Hygiene
+
+- **Multi-Tenant Data Isolation:** Strict tenant scoping and role-based access control (RBAC) prevent cross-community data access, continuously verified by automated security test suites on every release.
+- **Mandatory Two-Factor Authentication (MFA) & Short-Lived Credentials:** Cloud and source-code access enforce MFA, admin sessions enforce strict idle and absolute lifetimes, and automated deployments use short-lived OIDC tokens instead of permanent static keys.
+- **24/7 Security Monitoring & 1-Year Audit Logs:** Centralized CloudWatch logs retain a 365-day audit trail with automated PII/secret redaction, paired with real-time AWS threat alerts routed directly to the engineering team.
+- **Continuous Vulnerability Management:** Every code release runs automated secret scanning, dependency vulnerability scanning, and static code analysis before deployment.
+
+---
+
+## Related Articles
+
+- [AI Privacy, Data Masking & Account Deletion](/docs/security/ai-privacy-and-data-deletion)
+- [Anti-Spam Rate Limits](/docs/security/anti-spam-rate-limits)
+- [Audit Logs](/docs/security/audit-logs)
