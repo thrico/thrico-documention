@@ -1,4 +1,4 @@
 {
   "title": "Security",
-  "pages": ["index", "authentication", "sso", "roles", "permissions", "audit-logs", "password-policies"]
+  "pages": ["index", "authentication", "sso", "roles", "permissions", "anti-spam-rate-limits", "audit-logs", "password-policies"]
 }
