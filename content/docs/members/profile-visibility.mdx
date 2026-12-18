@@ -1,0 +1,169 @@
+---
+title: Profile & Contact Visibility Controls
+description: Complete guide to Entity Dashboard visibility settings across Profile Header (Email & Phone), Profile View sections, Profile Completion (Last Active), Settings navigation, and Member Privacy controls.
+---
+
+import { Step, Steps } from 'fumadocs-ui/components/steps';
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
+import { Callout } from 'fumadocs-ui/components/callout';
+
+## Overview
+
+Thrico splits profile visibility into **entity-wide administrator controls** (configured in the Entity Dashboard under **Members → Classifications**) and **member-level privacy choices** (configured by each member in **Settings → Privacy** on User Web and Mobile).
+
+Together, these controls govern:
+- What appears in every member's **Profile Header** (including **Email** and **Phone** opt-in policies)
+- Which **Profile Body Sections** render and in what order
+- Whether **Last Active** status appears in **Profile Completion** and member profiles
+- Which **Settings & Support** navigation items members can access
+- Who can view a member's account, contact details, online presence, location, and analytics
+
+---
+
+## Dashboard Visibility Map
+
+Every profile visibility setting in the **Entity Dashboard** lives under `/members/classification/`:
+
+| Dashboard Page | Route | What It Controls |
+|---|---|---|
+| **Profile Header** | `/members/classification/profile-header` | Cover photo, online dot, headline, location, member since, membership tier, connections, badges, **Allow Email on Profile**, **Allow Phone on Profile**, and Co-Curricular highlights |
+| **Profile View** | `/members/classification/profile-view` | Drag-and-drop order and visibility toggles for all 13 profile body sections |
+| **Profile Completion** | `/members/classification/profile-completion` | Completion weights, profile activity goals, and **Show Last Active in Profile Completion** |
+| **Settings** | `/members/classification/setting` | Member **User Settings** navigation visibility, **Personal Data Export**, **FAQ** menu visibility, and **Support Email** |
+
+---
+
+## Email & Phone Contact Visibility
+
+Email and phone visibility use a **two-layer model**: administrators decide whether contact sharing is allowed across the community, and each member decides who can see their contact details on their profile.
+
+<Steps>
+  <Step>
+    **Admin Policy (Entity Dashboard):** Open **Members → Classifications → Profile Header** (`/members/classification/profile-header`) and scroll to **Step 3: Contact details visibility**. Toggle **Allow Email on Profile** and/or **Allow Phone on Profile**, then save.
+  </Step>
+  <Step>
+    **Member Choice (Web & Mobile):** Whenever at least one contact toggle is enabled by an admin, a **Contact Details** section appears in **Settings → Privacy** (`/dashboard/settings/privacy` on Web, **Privacy Settings** on Mobile) where members select `Everyone`, `Connections only`, or `Only me` (default) independently for email and phone.
+  </Step>
+  <Step>
+    **Server & UI Enforcement:** Backend profile and network APIs evaluate both layers before returning contact values to viewers, so fields hidden by policy or privacy preference are omitted at the API level as well as in the UI.
+  </Step>
+</Steps>
+
+### Visibility Matrix (Who Sees Email & Phone?)
+
+| Admin Toggle (`/members/classification/profile-header`) | Member Preference (`Settings → Privacy`) | Member's Own Profile | Connected Viewer (Public Profile) | Non-Connected Viewer (Public Profile) | Private Account (`isPublicAccount = false`) |
+|---|---|---|---|---|---|
+| **Off** | Any | Shown to self | Hidden | Hidden | Hidden |
+| **On** | `Only me` *(default)* | Shown to self | Hidden | Hidden | Hidden |
+| **On** | `Connections only` | Shown to self | **Visible** | Hidden | Hidden |
+| **On** | `Everyone` | Shown to self | **Visible** | **Visible** | Hidden |
+
+<Callout type="info">
+  When **Allow Email on Profile** or **Allow Phone on Profile** is turned **Off** in the Entity Dashboard, email or phone is hidden on other members' profiles across Web and Mobile, and the corresponding radio control is automatically hidden from **Settings → Privacy** so members are never shown inactive controls. Members always retain access to their own contact info on their own profile and contact settings.
+</Callout>
+
+---
+
+## All Profile Header Controls (`/members/classification/profile-header`)
+
+The **Profile Header** page includes quick layout presets (**Full profile**, **Balanced**, **Minimal**) plus a live mobile theme preview alongside four toggle groups:
+
+### 1. Header Visuals & Identity
+- **Cover photo** — Displays the member's uploaded cover banner behind the header (falls back to the community brand gradient when off).
+- **Online status** — Shows a live emerald presence dot on the member's avatar when active.
+- **Headline** — Displays the member's one-line professional headline or role beneath their name.
+- **Location** — Displays city and region in the header metadata row.
+- **Member since** — Shows join tenure (for example, `Member since Mar 2024`).
+
+### 2. Social Proof & Recognition
+- **Membership tier** — Highlights the member's tier pill (e.g., *Gold Member*) with its icon and color.
+- **Connections** — Shows total connections on a member's own profile and mutual connections when viewing others.
+- **Badges** — Displays earned gamification badges directly inside the header *(requires Gamification)*.
+
+### 3. Contact Details Visibility Policy
+- **Allow Email on Profile** *(Member opt-in)* — Permits members to share their email using `Everyone`, `Connections only`, or `Only me`.
+- **Allow Phone on Profile** *(Member opt-in)* — Permits members to share their phone number using `Everyone`, `Connections only`, or `Only me`.
+
+### 4. Extended Profile Highlights
+- **Co-Curricular activities** *(Needs Co-Curricular)* — Renders a dedicated Co-Curricular awards block below the profile header on Web and Mobile.
+
+---
+
+## Profile Body Sections (`/members/classification/profile-view`)
+
+Administrators control the **top-to-bottom order** (drag-and-drop) and **on/off visibility** of all 13 profile body sections across User Web and Mobile. Empty sections are automatically skipped on live member profiles.
+
+| Section Key | Title | Description |
+|---|---|---|
+| `customCards` | **Custom cards** | Custom profile completion and onboarding cards |
+| `moments` | **Moments** | Short-form video moments created by the member |
+| `gamification` | **Gamification** | Points, badges, and rank level |
+| `profileViews` | **Profile views** | Who viewed the profile *(visible on own profile only)* |
+| `socialConnect` | **Social connect** | Connected social accounts |
+| `experience` | **Experience** | Companies and work history |
+| `education` | **Education** | Colleges and degrees |
+| `industries` | **Industries** | Industry classification tags |
+| `functions` | **Functions** | Job function tags |
+| `skills` | **Skills** | Skills and endorsements |
+| `interests` | **Interests** | Interest tags |
+| `socialLinks` | **Social links** | Portfolio and external social links |
+| `latestPost` | **Latest post** | The member's most recent feed post |
+
+---
+
+## Last Active Visibility (`/members/classification/profile-completion`)
+
+Under **Members → Classifications → Profile Completion** (**Step 4: Last active visibility**), administrators manage the entity-wide **Show Last Active in Profile Completion** toggle:
+
+- **Enabled (`Shown`):** Displays each member's recency status and timestamp (for example, `Active now` or `Last active 2h ago`) inside **Profile Completion** and on member profiles across both **User Web** and **Mobile**.
+- **Disabled (`Hidden`):** Hides the Last Active status and timestamp from Profile Completion and member profiles across all client surfaces.
+
+---
+
+## Member Settings, Data Export & Support (`/members/classification/setting`)
+
+The **Settings** page under Member Classifications controls member-facing navigation and self-service compliance features:
+
+| Setting | Description | Impact When Disabled |
+|---|---|---|
+| **User Settings Navigation Item** | Controls whether the **Settings** entry (`/dashboard/settings`) appears in the profile dropdown, sidebar, and mobile menu | Members no longer see Settings navigation shortcuts |
+| **Personal Data Export & Download** | Controls member access to `/dashboard/settings/download-data` | Hides the Data tab, sidebar link, and Privacy Data Download option |
+| **Frequently Asked Questions (FAQ)** | Controls whether the `/faq` section appears in member settings and help menus | Hides FAQ links across Web and Mobile menus |
+| **Help & Support Contact Email** | Comma-separated official support email(s) shown to members inside settings | Falls back to default community handling |
+
+---
+
+## Member Privacy Controls (User Web & Mobile)
+
+In **Settings → Privacy** (`/dashboard/settings/privacy` on User Web and **Privacy Settings** on Mobile), members manage their personal privacy preferences:
+
+<Tabs items={['Account & Contact', 'Activity & Location', 'AI & Data Privacy']}>
+  <Tab value="Account & Contact">
+    - **Public Account (`isPublicAccount`):** Toggle whether the member's profile is publicly visible (`true` by default). When turned off, profiles are locked to external viewers and contact fields are automatically hidden.
+    - **Show email on profile (`emailVisibility`):** Choose `Everyone`, `Connections only`, or `Only me` *(only shown when admin enables Allow Email on Profile)*.
+    - **Show phone on profile (`phoneVisibility`):** Choose `Everyone`, `Connections only`, or `Only me` *(only shown when admin enables Allow Phone on Profile)*.
+  </Tab>
+  <Tab value="Activity & Location">
+    - **Show online status (`showOnlineStatus`):** `Everyone`, `Connections only`, or `Hidden`.
+    - **Show last seen (`showLastSeen`):** `Everyone`, `Connections only`, or `Hidden`.
+    - **Location visibility (`locationVisibility`):** `Show Exact`, `Show Approximate`, or `Hidden` for map/nearby discovery.
+  </Tab>
+  <Tab value="AI & Data Privacy">
+    - **Allow AI-based recommendations (`allowAIRecommendations`):** Enable or opt out of AI content suggestions based on activity.
+    - **Allow feed personalization (`allowFeedPersonalization`):** Enable or opt out of personalized feed ranking.
+    - **Share usage analytics:** Per-browser Customer 360 analytics opt-in/opt-out.
+    - **Download Personal Data:** Self-service data archive request *(visible when admin enables Personal Data Export)*.
+    - **Blocked Users:** Manage blocked members (`/dashboard/network/block`).
+  </Tab>
+</Tabs>
+
+---
+
+## Troubleshooting
+
+| Issue | What to Check |
+|---|---|
+| Members cannot see the **Contact Details** section in Settings → Privacy | Confirm **Allow Email on Profile** or **Allow Phone on Profile** is turned on and saved in `/members/classification/profile-header`. |
+| A member's email or phone is still hidden from others even though the admin enabled it | Check that the member chose `Everyone` or `Connections only` (new accounts default to `Only me`), and verify the member has not disabled **Public Account**. |
+| A profile section (such as Experience or Badges) is missing | Verify the section is toggled **On** in `/members/classification/profile-view` and confirm the member has added content for that section (empty sections are hidden). |
+| **Last Active** is missing from Profile Completion | Turn on **Show Last Active in Profile Completion** under `/members/classification/profile-completion` and save changes. |
