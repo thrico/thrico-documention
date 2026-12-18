@@ -1,0 +1,81 @@
+---
+title: Category Sizing, Visibility & Tiers
+description: Configure Large, Medium, and Small sponsor tiers, category visibility, highlight badges, description snippets, and stacked priority order.
+---
+
+import { Step, Steps } from 'fumadocs-ui/components/steps';
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
+import { Callout } from 'fumadocs-ui/components/callout';
+
+## Overview
+
+Sponsor categories act as visual tiers across the **Entity Dashboard**, **User Website**, and **Mobile App**. Each category controls how its sponsors scale, whether descriptions appear on list cards, whether the tier is visible to members, and where the tier sits in the vertical hierarchy.
+
+---
+
+## Configure a Sponsor Category
+
+<Steps>
+  <Step>
+    In the Entity Dashboard sidebar under **Modules → Sponsors**, open **Categories** (`/sponsors/categories`).
+  </Step>
+  <Step>
+    Click **Add Category** (or click the pencil icon next to an existing tier to edit it).
+  </Step>
+  <Step>
+    Enter a **Category Title** (for example, *Platinum Partners*, *Gold Sponsors*, or *Community Supporters*).
+  </Step>
+  <Step>
+    Choose a **Display Size** (`LARGE`, `MEDIUM`, or `SMALL`). When creating a new `LARGE` tier, **Show description on cards** automatically defaults to enabled.
+  </Step>
+  <Step>
+    Optionally add a **Highlight Badge** (up to 64 characters, such as `Title Partner` or `Featured`), configure **Show description on cards**, and confirm **Visible to members** is turned on.
+  </Step>
+  <Step>
+    Drag category rows vertically using the grip handle to set priority order (`#1`, `#2`, `#3`, ...). Changes save automatically.
+  </Step>
+</Steps>
+
+---
+
+## Display Size Specifications
+
+| Setting | Best For | Web Layout | Mobile Layout | Descriptions on List Cards |
+|---|---|---|---|---|
+| **Large · Featured** (`LARGE`) | Title & Platinum anchor partners | 1–2 columns (centered single hero, bordered spotlight card, `h-32–h-40` logo, View Details affordance) | 1 col phone / 2 tablet (`112px` logo height, bold title, details chevron) | Up to 3 lines when enabled |
+| **Medium · Standard** (`MEDIUM`) | Gold & Silver tiers | 2–3 columns responsive grid (`h-20–h-24` logo) | 2 cols phone / 3 tablet (`68px` logo height) | Up to 2 lines when enabled |
+| **Small · Compact** (`SMALL`) | Bronze & Community supporters | 2–6 columns compact logo tiles (`h-12–h-14` logo) | 3 cols phone / 5 tablet (`44px` logo height) | Always hidden to keep logo grids compact |
+
+---
+
+## Platform Behavior
+
+<Tabs items={['Entity Dashboard', 'User Website', 'Mobile App']}>
+  <Tab value="Entity Dashboard">
+    - **Categories (`/sponsors/categories`)** lists every tier with its priority rank (`#1`, `#2`, ...), Display Size pill, Highlight Badge pill, description setting, and an inline **Visible / Hidden** switch.
+    - The **Live Tier Hierarchy Preview** panel on the right renders visible tiers in stacked order using your active sponsors' **actual uploaded logos** (or sample tiles when a tier has no active sponsors yet).
+    - **Manage Sponsors (`/sponsors/all`)** displays each sponsor's category name, tier size pill, and a `Category Hidden` badge whenever a sponsor belongs to a hidden category.
+    - **How to Manage (`/sponsors/how-to-manage`)** provides an interactive **Web vs. Mobile** simulator that previews your uploaded sponsor logos across `LARGE`, `MEDIUM`, and `SMALL` sizes alongside highlight badges and descriptions.
+  </Tab>
+  <Tab value="User Website">
+    - Opens at `/dashboard/sponsors` and renders visible, non-empty categories stacked vertically by `displayOrder` (breaking ties by `LARGE` → `MEDIUM` → `SMALL`).
+    - Clicking any sponsor card opens `/dashboard/sponsors/[id]`, displaying the sponsor's hero logo (scaled larger for `LARGE` tier sponsors), category badge, optional **Highlight Badge**, full description, and external website button.
+  </Tab>
+  <Tab value="Mobile App">
+    - Fetches only visible categories with active sponsors eager-loaded in sorted `displayOrder` (with `SMALL`/`MEDIUM`/`LARGE` responsive grids across phone and tablet breakpoints).
+    - Tapping any sponsor card opens the sponsor detail screen, showing the category pill, optional **Highlight Badge**, enlarged banner frame for `LARGE` tier partners, full description, and website link.
+  </Tab>
+</Tabs>
+
+---
+
+## Visibility & Ordering Rules
+
+- **Inline Visibility Toggle:** Turning off **Visible** immediately hides the category and all its sponsors from both User Web and Mobile without deleting anything.
+- **Empty Categories:** Categories with zero active sponsors are automatically omitted on member-facing surfaces.
+- **Sorting Priority:** Categories sort by ascending `displayOrder` (`0, 1, 2, ...`). If two categories share the same `displayOrder`, they fall back to prominence order (`LARGE` → `MEDIUM` → `SMALL`).
+- **Default Sizing:** Any existing category created before display sizing defaults to `MEDIUM`, `isVisible: true`, and `showDescription: false`.
+
+<Callout type="warn">
+  If an administrator turns off visibility for a category, its sponsors remain **Active** in `/sponsors/all` with a **Category Hidden** tag so they can be restored instantly when visibility is turned back on.
+</Callout>

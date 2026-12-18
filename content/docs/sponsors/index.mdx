@@ -1,0 +1,44 @@
+---
+title: Sponsors
+description: Organize sponsors into tiered categories with custom display sizes, visibility controls, highlight badges, and live logo previews across Web and Mobile.
+---
+
+import { Card, Cards } from 'fumadocs-ui/components/card';
+import { Callout } from 'fumadocs-ui/components/callout';
+
+## Overview
+
+The **Thrico Sponsors** module gives community administrators a centralized way to showcase partners, title sponsors, and community supporters on both the **User Website** (`/dashboard/sponsors`) and the **Mobile App**.
+
+Instead of displaying every sponsor in a single uniform grid, sponsors are organized into **tiered categories** that control visual prominence, card sizing, visibility, badges, and stacking order.
+
+---
+
+## Key Capabilities
+
+- **Category Display Sizing (`LARGE`, `MEDIUM`, `SMALL`)** — Give anchor partners hero spotlight cards (`1–2` per row), standard tiers balanced cards (`2–3` per row), and community supporters compact logo tiles (`3–6` per row).
+- **Instant Visibility Controls** — Show or hide an entire sponsor category from members with one toggle without deleting any sponsor records.
+- **Highlight Badges & Descriptions** — Attach optional tier callouts (such as *Title Partner* or *Featured*) and choose whether sponsor descriptions appear directly on tier cards.
+- **Drag-and-Drop Tier & Sponsor Ordering** — Arrange exact vertical tier order and sponsor order inside each tier.
+- **Live Logo-Aware Previews** — Preview how uploaded sponsor logos stack in each category tier (`Sponsors → Categories`) and test interactive Web vs. Mobile sizing in **Sponsors → How to Manage**.
+
+<Callout type="info">
+  A sponsor appears to members only when **both** conditions are true: the sponsor's own status is **Active**, and its assigned category has **Visible to members** turned on. Empty or hidden categories are automatically omitted on User Web and Mobile.
+</Callout>
+
+---
+
+## Explore Documentation
+
+<Cards>
+  <Card
+    title="Category Sizing, Visibility & Tiers"
+    href="/docs/sponsors/categories-and-sizing"
+    description="Configure Large, Medium, and Small tiers, visibility switches, highlight badges, descriptions, and priority ordering."
+  />
+  <Card
+    title="Managing Sponsors & Logo Previews"
+    href="/docs/sponsors/managing-sponsors"
+    description="Add sponsors, upload logos with live tier badge previews, reorder sponsors, export CSVs, and troubleshoot visibility."
+  />
+</Cards>

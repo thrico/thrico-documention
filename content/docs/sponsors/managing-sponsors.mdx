@@ -1,0 +1,59 @@
+---
+title: Managing Sponsors & Logo Previews
+description: Create sponsors, upload logos with live tier badge previews, reorder sponsors inside categories, export CSVs, and verify member visibility.
+---
+
+import { Step, Steps } from 'fumadocs-ui/components/steps';
+import { Callout } from 'fumadocs-ui/components/callout';
+
+## Create or Edit a Sponsor
+
+<Steps>
+  <Step>
+    In the Entity Dashboard sidebar under **Modules → Sponsors**, select **Create Sponsor** (`/sponsors/create`) or edit an existing sponsor from **Manage Sponsors** (`/sponsors/all`).
+  </Step>
+  <Step>
+    Enter the sponsor **Title**, optional **Description**, and **External Website URL**.
+  </Step>
+  <Step>
+    Upload the sponsor **Logo** image. As soon as a logo is selected (or loaded on edit), the right-hand **Sponsor Preview** card renders the live logo together with the sponsor title, description, website CTA preview, and your selected category's **Display Size** (`Large · Featured`, `Medium · Standard`, or `Small · Compact`) and **Highlight Badge**.
+  </Step>
+  <Step>
+    Select a **Category** tier, set **Active** visibility, and save.
+  </Step>
+</Steps>
+
+<Callout type="tip">
+  For sharpest rendering across **Large** spotlight cards and **Small** compact logo tiles, upload high-resolution PNG or SVG logos with a transparent background and minimal outer whitespace.
+</Callout>
+
+---
+
+## Reorder, Filter & Export Sponsors
+
+From **Manage Sponsors** (`/sponsors/all`):
+
+- **Drag-and-Drop Order:** Drag sponsor rows up or down to control the order sponsors appear inside their tier on User Web and Mobile.
+- **Quick Status Toggle:** Switch individual sponsors between **Active** and **Inactive** inline.
+- **Search & Status Filter:** Filter by sponsor title, tagline, URL, or `All` / `Active` / `Inactive` status.
+- **Category & Tier Indicators:** Each row shows the assigned category name, display size tier pill, and a **Category Hidden** warning pill if its parent category is currently hidden.
+- **CSV Export:** Click **Export** to download the current sponsor list with title, tagline, URL, badge, active status, and display order.
+
+---
+
+## Preview Added Logos in Tier Layouts
+
+You can preview uploaded sponsor logos in two places inside the Entity Dashboard before checking User Web or Mobile:
+
+1. **Categories Live Hierarchy Preview (`/sponsors/categories`):** Displays every visible category stacked top-to-bottom using your active sponsors' actual uploaded logos and descriptions.
+2. **How to Manage Interactive Simulator (`/sponsors/how-to-manage`):** Lets you switch between **Large**, **Medium**, and **Small** tiers and toggle between **Web** and **Mobile** widths with your real sponsor logos loaded into the cards.
+
+---
+
+## Troubleshooting
+
+| Symptom | Likely Cause | Fix |
+|---|---|---|
+| Sponsor does not appear on User Web or Mobile | The sponsor is **Inactive** or its parent category has **Visible** turned off | Check the sponsor status in `/sponsors/all` and look for a **Category Hidden** badge; enable visibility in `/sponsors/categories`. |
+| Category does not appear on User Web or Mobile | Category is hidden, or has zero active sponsors assigned | Assign at least one active sponsor to the category and confirm its **Visible** toggle is on. |
+| Card description is missing on a `SMALL` tier | Compact tiers intentionally omit list descriptions to keep multi-column logo tiles clean | Switch the category display size to `MEDIUM` or `LARGE` and enable **Show description on cards** (descriptions always remain visible on the sponsor detail page). |
